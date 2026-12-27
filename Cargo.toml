@@ -100,7 +100,7 @@ yara-x-parser = "=1.25.0"
 
 # WASM plugin host (same major as the wasmtime YARA-X pulls in)
 wasmtime = { version = "48.0.12", default-features = false, features = ["cranelift", "runtime", "std", "anyhow"] }
-wasmtime-wasi = { version = "48.0.12", default-features = false, features = ["p1"] }
+wasmtime-wasi = { version = "52.0.1", default-features = false, features = ["p1"] }
 
 # Regex
 regex = "1"
