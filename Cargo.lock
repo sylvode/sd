@@ -631,16 +631,16 @@ dependencies = [
 
 [[package]]
 name = "cargo_metadata"
-version = "0.15.4"
+version = "0.19.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eee4243f1f26fc7a42710e7439c149e2b10b05472f88090acce52632f231a73a"
+checksum = "dd5eb614ed4c27c5d706420e4320fbe3216ab31fa1c33cd8246ac36dae4479ba"
 dependencies = [
  "camino",
  "cargo-platform",
  "semver",
  "serde",
  "serde_json",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -3221,20 +3221,20 @@ dependencies = [
 
 [[package]]
 name = "libbpf-cargo"
-version = "0.24.8"
+version = "0.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "704727a07f185a76c58faa7b8ed08fba3194661c212183aea1174fe2970ee185"
+checksum = "ffcb63bd55f0bed2f07ace77f8f85042ca7c8b01504dc42b055da3dda8ff6fe8"
 dependencies = [
  "anyhow",
  "cargo_metadata",
  "clap",
- "libbpf-rs",
- "memmap2 0.5.10",
- "regex",
- "semver",
+ "libbpf-rs 0.28.0",
+ "memmap2",
  "serde",
  "serde_json",
  "tempfile",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
@@ -3244,20 +3244,41 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93edd9cd673087fa7518fd63ad6c87be2cd9b4e35034b1873f3e3258c018275b"
 dependencies = [
  "bitflags 2.13.2",
- "libbpf-sys",
+ "libbpf-sys 1.5.0+v1.5.0",
+ "libc",
+ "vsprintf",
+]
+
+[[package]]
+name = "libbpf-rs"
+version = "0.28.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9da48d85cce7ed37ef69a6d0d1586269c1b4cb5ab95db383054d40fd765285c1"
+dependencies = [
+ "bitflags 2.13.2",
+ "libbpf-sys 2.0.0+v1.8.0",
  "libc",
  "vsprintf",
 ]
 
 [[package]]
 name = "libbpf-sys"
-version = "1.7.1+v1.7.0"
+version = "1.5.0+v1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "222dd409cbd4db5e9d40410d17a168e1f80446386ae7bafbefa9bd0c1183ff64"
+checksum = "2d8306b516a70a129cb6afed17c1e51e162d35aadfcc6339364addcebe32de90"
 dependencies = [
  "cc",
- "nix 0.31.4",
+ "nix 0.29.0",
  "pkg-config",
+]
+
+[[package]]
+name = "libbpf-sys"
+version = "2.0.0+v1.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3eb44a2e2d6aed9e366ebb27d1a2f230d61b4776795923b9aa05b0f699108fec"
+dependencies = [
+ "cc",
 ]
 
 [[package]]
@@ -3730,15 +3751,6 @@ dependencies = [
 
 [[package]]
 name = "memmap2"
-version = "0.5.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "83faa42c0a078c393f6b29d5db232d8be22776a891f8f56e5284faee4a20b327"
-dependencies = [
- "libc",
-]
-
-[[package]]
-name = "memmap2"
 version = "0.9.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6b0ca1155a9ecc25aa12e8313a119f32edf0255fea2f44839c4ac0a12b2ac157"
@@ -3883,18 +3895,6 @@ name = "nix"
 version = "0.29.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "71e2746dc3a24dd78b3cfcb7be93368c6de9963d30f43a6a73998a9cf4b17b46"
-dependencies = [
- "bitflags 2.13.2",
- "cfg-if",
- "cfg_aliases",
- "libc",
-]
-
-[[package]]
-name = "nix"
-version = "0.31.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2bc81ce8148d3b4f3274da811f11cdd824ae661ee4ef732cdb229825cf5be7f7"
 dependencies = [
  "bitflags 2.13.2",
  "cfg-if",
@@ -4997,7 +4997,7 @@ dependencies = [
  "async-trait",
  "chrono",
  "libbpf-cargo",
- "libbpf-rs",
+ "libbpf-rs 0.24.8",
  "libc",
  "nix 0.29.0",
  "notify",
@@ -6964,6 +6964,7 @@ version = "0.3.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
 dependencies = [
+ "chrono",
  "matchers",
  "nu-ansi-term",
  "once_cell",
@@ -7104,7 +7105,7 @@ dependencies = [
  "bytes",
  "derive-new",
  "log",
- "memmap2 0.9.12",
+ "memmap2",
  "nom 8.0.0",
  "nom-language",
  "num-integer",
@@ -8407,7 +8408,7 @@ dependencies = [
  "md-5 0.11.0",
  "md2",
  "memchr",
- "memmap2 0.9.12",
+ "memmap2",
  "nom 8.0.0",
  "num-derive 0.5.1",
  "num-traits",
