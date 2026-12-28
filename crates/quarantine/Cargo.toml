@@ -4,6 +4,7 @@ version.workspace = true
 authors.workspace = true
 edition.workspace = true
 license.workspace = true
+rust-version.workspace = true
 
 [dependencies]
 # Decrypt-only legacy path of crypto-v1 entries (P010 C0 design 4.5);

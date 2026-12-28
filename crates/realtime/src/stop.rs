@@ -1319,6 +1319,7 @@ impl<E, F: StopFollowUp<E>> Dispatch<E, F> {
         self.pending.push_back(req);
     }
 
+    #[allow(clippy::missing_const_for_fn)] // VecDeque::is_empty is not const before Rust 1.101
     fn busy(&self) -> bool {
         !self.pending.is_empty() || self.idle.len() < self.workers.len()
     }

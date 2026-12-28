@@ -938,6 +938,7 @@ impl MarkState {
     }
 
     /// Whether nothing is marked.
+    #[allow(clippy::missing_const_for_fn)] // BTreeMap::is_empty is not const before Rust 1.101
     pub fn nothing_marked(&self) -> bool {
         self.marked.is_empty()
     }
