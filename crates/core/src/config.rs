@@ -256,10 +256,10 @@ fn glob_match_inner(pattern: &[char], text: &[char], pi: usize, ti: usize, depth
             }
         }
         false
-    } else if ti < text.len() && (pattern[pi] == '?' || pattern[pi] == text[ti]) {
-        glob_match_inner(pattern, text, pi + 1, ti + 1, depth + 1)
     } else {
-        false
+        ti < text.len()
+            && (pattern[pi] == '?' || pattern[pi] == text[ti])
+            && glob_match_inner(pattern, text, pi + 1, ti + 1, depth + 1)
     }
 }
 

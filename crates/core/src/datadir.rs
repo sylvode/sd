@@ -125,13 +125,11 @@ pub const fn data_dir_untrusted_reason(uid: u32, mode: u32, mount_trusted: bool,
 impl DataDirTrust {
     /// Decide trust of `dir` for this process.
     pub fn assess(dir: &Path) -> Self {
-        let (canonical, verdict) = std::fs::canonicalize(dir).map_or_else(
-            |_| (None, Err(UntrustedReason::Unavailable)),
-            |canonical| {
+        let (canonical, verdict) =
+            std::fs::canonicalize(dir).map_or((None, Err(UntrustedReason::Unavailable)), |canonical| {
                 let verdict = assess_canonical(&canonical);
                 (Some(canonical), verdict)
-            },
-        );
+            });
         let (reason, judged) = match verdict {
             Ok(judged) => (None, judged),
             Err(reason) => (Some(reason), Judged::default()),

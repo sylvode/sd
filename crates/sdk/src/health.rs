@@ -109,8 +109,8 @@ impl Sdk {
             let trust = DataDirTrust::assess(&data_dir);
             let trusted = trust.trusted_dir().is_some();
             let cfg = load_scan_config(&data_dir, &config_file)?;
-            let reload = trust.trusted_dir().map_or_else(
-                || ReloadStatusSnapshot {
+            let reload = trust.trusted_dir().map_or(
+                ReloadStatusSnapshot {
                     ledger_present: false,
                     receipt_present: false,
                     overall_state: None,
